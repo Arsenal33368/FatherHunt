@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Поймай отцов Спрайка в хлебном магазине</title>
+    <title>Охота на отцов Спрайка - Усложненная версия</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>Поймай отцов Спрайка!</h1>
-            <p>Они прячутся среди хлеба в магазине - будь быстрее!</p>
+            <h1>ОХОТА НА ОТЦОВ СПРАЙКА</h1>
+            <p>Сложный режим: укрытия, улучшения и специальные способности!</p>
         </header>
         
         <div class="game-info">
@@ -22,7 +22,7 @@
                 </div>
                 <div class="stat">
                     <span class="label">Поймано:</span>
-                    <span id="score">0</span>/10
+                    <span id="score">0</span>/<span id="target-score">10</span>
                 </div>
                 <div class="stat">
                     <span class="label">Время:</span>
@@ -32,57 +32,117 @@
                     <span class="label">Жизни:</span>
                     <span id="lives">3</span>
                 </div>
+                <div class="stat">
+                    <span class="label">Монеты:</span>
+                    <span id="coins">0</span>
+                </div>
             </div>
         </div>
         
         <div class="controls">
             <button id="start-btn">Старт</button>
             <button id="pause-btn" disabled>Пауза</button>
+            <button id="ability-btn" disabled>Замедление (E)</button>
             <div class="difficulty">
                 <span>Сложность:</span>
                 <select id="difficulty">
                     <option value="easy">Легкая</option>
                     <option value="medium" selected>Средняя</option>
                     <option value="hard">Сложная</option>
+                    <option value="extreme">Экстрим</option>
                 </select>
             </div>
         </div>
         
         <div id="game-area" class="game-area">
             <div id="start-screen" class="screen">
-                <h2>Готовы к охоте?</h2>
-                <p>Поймайте 10 отцов Спрайка, избегая фальшивых целей!</p>
+                <h2>СЛОЖНЫЙ РЕЖИМ</h2>
+                <p>Отцы теперь прячутся в укрытиях! Используйте способности и улучшения.</p>
                 <button id="play-btn">Играть</button>
+                <button id="shop-btn">Магазин</button>
+                <button id="upgrades-btn">Улучшения</button>
             </div>
             
             <div id="end-screen" class="screen hidden">
-                <h2 id="end-message">Поздравляем!</h2>
-                <p>Ваш результат: <span id="final-score">0</span> отцов Спрайка</p>
+                <h2 id="end-message">ПОБЕДА!</h2>
+                <p>Поймано отцов: <span id="final-score">0</span>/<span id="final-target">10</span></p>
+                <p>Заработано монет: <span id="earned-coins">0</span></p>
                 <p>Уровень: <span id="final-level">1</span></p>
                 <button id="restart-btn">Играть снова</button>
+                <button id="menu-btn">Главное меню</button>
             </div>
             
             <div id="pause-screen" class="screen hidden">
-                <h2>Пауза</h2>
+                <h2>ПАУЗА</h2>
                 <button id="resume-btn">Продолжить</button>
+                <button id="quit-btn">Выйти</button>
+            </div>
+            
+            <div id="shop-screen" class="screen hidden">
+                <h2>МАГАЗИН КОСМЕТИКИ</h2>
+                <div class="shop-items">
+                    <div class="shop-item" data-item="skin1">
+                        <div class="item-preview sprite-dad skin1"></div>
+                        <h3>Синий костюм</h3>
+                        <p>Стоимость: 50 монет</p>
+                        <button class="buy-btn">Купить</button>
+                    </div>
+                    <div class="shop-item" data-item="skin2">
+                        <div class="item-preview sprite-dad skin2"></div>
+                        <h3>Красный костюм</h3>
+                        <p>Стоимость: 75 монет</p>
+                        <button class="buy-btn">Купить</button>
+                    </div>
+                    <div class="shop-item" data-item="attack1">
+                        <div class="item-preview attack-effect effect1"></div>
+                        <h3>Ледяная атака</h3>
+                        <p>Стоимость: 100 монет</p>
+                        <button class="buy-btn">Купить</button>
+                    </div>
+                </div>
+                <button id="close-shop">Закрыть</button>
+            </div>
+            
+            <div id="upgrades-screen" class="screen hidden">
+                <h2>УЛУЧШЕНИЯ</h2>
+                <div class="upgrade-items">
+                    <div class="upgrade-item" data-upgrade="speed">
+                        <h3>Скорость атаки</h3>
+                        <p>Увеличивает скорость ваших кликов</p>
+                        <p>Уровень: <span class="level">1</span></p>
+                        <p>Стоимость: <span class="cost">30</span> монет</p>
+                        <button class="upgrade-btn">Улучшить</button>
+                    </div>
+                    <div class="upgrade-item" data-upgrade="time">
+                        <h3>Дополнительное время</h3>
+                        <p>+5 секунд к таймеру</p>
+                        <p>Уровень: <span class="level">1</span></p>
+                        <p>Стоимость: <span class="cost">40</span> монет</p>
+                        <button class="upgrade-btn">Улучшить</button>
+                    </div>
+                    <div class="upgrade-item" data-upgrade="ability">
+                        <h3>Способность замедления</h3>
+                        <p>Увеличивает длительность замедления</p>
+                        <p>Уровень: <span class="level">1</span></p>
+                        <p>Стоимость: <span class="cost">50</span> монет</p>
+                        <button class="upgrade-btn">Улучшить</button>
+                    </div>
+                </div>
+                <button id="close-upgrades">Закрыть</button>
             </div>
         </div>
         
         <div class="instructions">
-            <h3>Как играть:</h3>
-            <ul>
-                <li>Кликайте на отцов Спрайка (синие с очками), чтобы поймать их</li>
-                <li>Избегайте кликов на обычных покупателей (красные)</li>
-                <li>Собирайте бонусы для дополнительных очков и времени</li>
-                <li>Поймайте 10 отцов Спрайка для победы!</li>
-            </ul>
+            <h3>УПРАВЛЕНИЕ:</h3>
+            <p>ЛКМ - атака | E - замедление времени | P - пауза</p>
+            <p>Отцы теперь прячутся в укрытия - атакуйте, когда они появляются!</p>
+        </div>
+        
+        <div class="ability-bar">
+            <div class="ability-progress"></div>
+            <span>Замедление</span>
         </div>
     </div>
-    
-    <!-- Звуковые эффекты -->
-    <audio id="click-sound" src="data:audio/mp3;base64,SUQzBAAAAAABEVRYWFgAAAAtAAADY29tbWVudABCaWdTb3VuZEJhbmsuY29tIC8gTGFTb25vdGhlcXVlLm9yZwBURU5DAAAAHQAAA1N3aXRjaCBQbHVzIMKpIE5DSCBTb2Z0d2FyZQBUSVQyAAAABgAAAzIyMzUAVFNTRQAAAA8AAANMYXZmNTcuODMuMTAwAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwBK8AAAAAAAAAADUgJAObHgADgAAAwLBBjlrAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7QMQAAAAAA0gAAAAATEFNRTMuMTAwBK8AAAAAAAAAADUgJAObHgADgAAAwLBBjlrAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//tAxAAAAAA0gAAAAATEFNRTMuMTAwBK8AAAAAAAAAADUgJAObHgADgAAAwLBBjlrAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" preload="auto"></audio>
-    <audio id="success-sound" src="data:audio/mp3;base64,SUQzBAAAAAABEVRYWFgAAAAtAAADY29tbWVudABCaWdTb3VuZEJhbmsuY29tIC8gTGFTb25vdGhlcXVlLm9yZwBURU5DAAAAHQAAA1N3aXRjaCBQbHVzIMKpIE5DSCBTb2Z0d2FyZQBUSVQyAAAABgAAAzIyMzUAVFNTRQAAAA8AAANMYXZmNTcuODMuMTAwAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwBK8AAAAAAAAAADUgJAObHgADgAAAwLBBjlrAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7QMQAAAAAA0gAAAAATEFNRTMuMTAwBK8AAAAAAAAAADUgJAObHgADgAAAwLBBjlrAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//tAxAAAAAA0gAAAAATEFNRTMuMTAwBK8AAAAAAAAAADUgJAObHgADgAAAwLBBjlrAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" preload="auto"></audio>
-    <audio id="error-sound" src="data:audio/mp3;base64,SUQzBAAAAAABEVRYWFgAAAAtAAADY29tbWVudABCaWdTb3VuZEJhbmsuY29tIC8gTGFTb25vdGhlcXVlLm9yZwBURU5DAAAAHQAAA1N3aXRjaCBQbHVzIMKpIE5DSCBTb2Z0d2FyZQBUSVQyAAAABgAAAzIyMzUAVFNTRQAAAA8AAANMYXZmNTcuODMuMTAwAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwBK8AAAAAAAAAADUgJAObHgADgAAAwLBBjlrAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7QMQAAAAAA0gAAAAATEFNRTMuMTAwBK8AAAAAAAAAADUgJAObHgADgAAAwLBBjlrAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//tAxAAAAAA0gAAAAATEFNRTMuMTAwBK8AAAAAAAAAADUgJAObHgADgAAAwLBBjlrAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" preload="auto"></audio>
     
     <script src="code.js"></script>
 </body>
